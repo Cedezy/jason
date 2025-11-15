@@ -1,0 +1,10 @@
+{
+  "commenter": {
+    "password": "scrypt:32768:8:1$vK20ehM0Xt8TiWNW$a5257d14ee3f53763dd89421ac1a78d72831a0682816a743fe36898bb65ffd543508212724bf98de123ab4aaae5d7ae348e7fc2458faa28ecc3f0178a9f9d021",
+    "name": "John Baker"
+  },
+  "alryan": {
+    "password": "scrypt:32768:8:1$uL22Eequph8KwmyF$4c0f867ef6c2561479069ea222f621e717dcf50a79b706b614dafb9f0750f6ab9e797c745c7171d0e9da94f08d583a03ff3024063b10f74e3705e1a8b5e07518",
+    "name": "Tiyo Cakes"
+  }
+}

@@ -1,0 +1,35 @@
+{% extends 'layout.html' %}
+
+{% block title %}Blog — Cakes & Dessert Blog{% endblock %}
+
+{% block content %}
+  <h1 class="mb-4">All Posts</h1>
+
+  <div class="row">
+    {% for p in posts %}
+      <div class="col-md-6 mb-4">
+        <div class="card h-100">
+          <div class="row g-0">
+            {% if p.image or p.media %}
+            <div class="col-4">
+              {% set img_src = p.image or p.media %}
+              <img src="{{ url_for('static', filename=img_src) }}" class="img-fluid rounded-start" alt="{{ p.title }}">
+            </div>
+            {% endif %}
+            {% if p.image or p.media %}
+            <div class="col-8">
+            {% else %}
+            <div class="col-12">
+            {% endif %}
+                <h5 class="card-title">{{ p.title }}</h5>
+                <p class="card-text">{{ p.excerpt }}</p>
+                <p class="card-text"><small class="text-muted">By {{ p.author }} • {{ p.date }}</small></p>
+                <a href="{{ url_for('post', post_id=p.id) }}" class="stretched-link">Read post</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

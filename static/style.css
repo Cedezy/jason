@@ -1,0 +1,23 @@
+/* Simple custom styles for Cakes & Dessert Blog */
+body {
+  background-color: #fff8f5;
+  color: #333;
+}
+
+.navbar-brand {
+  font-weight: 700;
+}
+
+.card img, article img {
+  max-height: 220px;
+  object-fit: cover;
+}
+
+footer {
+  border-top: 1px solid #eee;
+}
+
+/* small responsive tweak */
+@media (max-width: 576px) {
+  .card img { max-height: 160px; }
+}

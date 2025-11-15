@@ -1,0 +1,72 @@
+{% extends 'layout.html' %}
+
+{% block title %}{{ post.title }} — Cakes & Dessert Blog{% endblock %}
+
+{% block content %}
+  <article>
+    <div class="card mb-4">
+      <div class="row g-0">
+        {% if post.media or post.image %}
+        <div class="col-md-5">
+          <div class="p-3">
+            {% if post.media %}
+              {% set ext = post.media.rsplit('.', 1)[-1].lower() %}
+              {% if ext in ['mp4','webm','ogg','mov'] %}
+                <video controls class="w-100 post-media">
+                  <source src="{{ url_for('static', filename=post.media) }}" type="video/{{ ext }}">
+                  Your browser does not support the video tag.
+                </video>
+              {% else %}
+                <img src="{{ url_for('static', filename=post.media) }}" alt="{{ post.title }}" class="img-fluid post-media">
+              {% endif %}
+            {% elif post.image %}
+              <img src="{{ url_for('static', filename=post.image) }}" alt="{{ post.title }}" class="img-fluid post-media">
+            {% endif %}
+          </div>
+        </div>
+        <div class="col-md-7">
+        {% else %}
+        <div class="col-12">
+        {% endif %}
+          <div class="card-body">
+            <h1 class="card-title">{{ post.title }}</h1>
+            <p class="text-muted">By {{ post.author }} • {{ post.date }}</p>
+
+            {% for paragraph in post.content %}
+              <p>{{ paragraph }}</p>
+            {% endfor %}
+
+            <hr>
+            <h5>Comments</h5>
+            {% if post.comments %}
+              <div class="mb-3">
+                {% for c in post.comments %}
+                  <div class="border rounded p-2 mb-2">
+                    <div class="small text-muted">{{ c.author }} • {{ c.date }}</div>
+                    <div>{{ c.text }}</div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <p class="text-muted">No comments yet.</p>
+            {% endif %}
+
+            {% if current_user %}
+              <form method="post" action="{{ url_for('post_comment', post_id=post.id) }}">
+                <div class="mb-3">
+                  <label for="comment" class="form-label">Add a comment</label>
+                  <textarea id="comment" name="comment" class="form-control" rows="3" required></textarea>
+                </div>
+                <button class="btn btn-primary" type="submit">Post comment</button>
+              </form>
+            {% else %}
+              <p><a href="{{ url_for('login') }}">Log in</a> to add a comment.</p>
+            {% endif %}
+
+            <a href="{{ url_for('blog') }}" class="btn btn-link mt-3">← Back to blog</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+{% endblock %}

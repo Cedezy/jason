@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260">
+  <rect width="100%" height="100%" fill="#fff5f0"/>
+  <g transform="translate(40,40)">
+    <rect x="10" y="90" width="300" height="90" rx="18" fill="#f4c2c2" stroke="#e09999"/>
+    <ellipse cx="160" cy="180" rx="140" ry="28" fill="#f7dede"/>
+    <g>
+      <rect x="60" y="30" width="200" height="70" rx="10" fill="#fff" stroke="#f0c0c0"/>
+      <text x="160" y="70" font-family="sans-serif" font-size="20" fill="#b44">Vanilla Sponge</text>
+    </g>
+    <g fill="#ff8080" transform="translate(120,10)">
+      <circle cx="10" cy="10" r="6"/>
+      <circle cx="30" cy="8" r="6"/>
+      <circle cx="50" cy="10" r="6"/>
+    </g>
+  </g>
+</svg>

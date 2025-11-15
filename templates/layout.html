@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Cakes & Dessert Blog{% endblock %}</title>
+
+    <!-- Bootstrap 5 CSS (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="{{ url_for('index') }}">
+          <img src="{{ url_for('static', filename='images/cake1.svg') }}" alt="logo" width="36" height="36" class="me-2">
+          <span>Cakes & Dessert Blog</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExampleDefault" aria-controls="navbarsExampleDefault" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarsExampleDefault">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('blog') }}">Blog</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="postsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Posts</a>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="postsDropdown">
+                <li><a class="dropdown-item" href="{{ url_for('post', post_id=1) }}">Perfect Vanilla Sponge Cake</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('post', post_id=2) }}">Decadent Chocolate Layer Cake</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('post', post_id=3) }}">Lemon Drizzle Traybake</a></li>
+              </ul>
+            </li>
+
+            {% if current_user %}
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('create_post') }}">New Post</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('logout') }}">Logout ({{ current_user }})</a></li>
+            {% else %}
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('login') }}">Login</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('register') }}">Register</a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Site header / hero -->
+    <header class="bg-light py-5 border-bottom">
+      <div class="container d-md-flex align-items-center gap-4">
+        <div class="flex-shrink-0">
+          <img src="{{ url_for('static', filename='images/cake3.svg') }}" alt="Hero image" class="img-fluid" style="max-width:220px;">
+        </div>
+        <div>
+          <h1 class="display-5 mb-2">Cakes & Dessert Blog</h1>
+          <p class="lead mb-0">Recipes, tips and inspiration for baking beautiful cakes and desserts.</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="py-4">
+      <div class="container">
+        {% block content %}
+        <!-- Page content goes here -->
+        {% endblock %}
+      </div>
+    </main>
+
+    <footer class="bg-light py-4 mt-auto">
+      <div class="container text-center small text-muted">
+        © {{ current_year }} Cakes & Dessert Blog — Sample project
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS (bundle includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

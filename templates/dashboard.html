@@ -1,0 +1,14 @@
+{% extends 'layout.html' %}
+
+{% block title %}Dashboard — Cakes & Dessert Blog{% endblock %}
+
+{% block content %}
+  <h1>Dashboard</h1>
+  <p class="text-muted">Welcome back, {{ profile.name or (current_user) }}.</p>
+  <div class="card p-3">
+    <h5>Profile</h5>
+    <p><strong>Username:</strong> {{ current_user }}</p>
+    <p><strong>Display name:</strong> {{ profile.name or '—' }}</p>
+    <a class="btn btn-secondary" href="{{ url_for('index') }}">Back home</a>
+  </div>
+{% endblock %}

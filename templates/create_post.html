@@ -1,0 +1,42 @@
+{% extends 'layout.html' %}
+
+{% block title %}Create post — Cakes & Dessert Blog{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <h1>Create a new post</h1>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, msg in messages %}
+            <div class="alert alert-{{ category }}">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="post" enctype="multipart/form-data" action="{{ url_for('create_post') }}">
+        <div class="mb-3">
+          <label class="form-label" for="title">Title</label>
+          <input class="form-control" id="title" name="title" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="excerpt">Short excerpt</label>
+          <input class="form-control" id="excerpt" name="excerpt">
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="content">Content</label>
+          <textarea class="form-control" id="content" name="content" rows="6" required></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="media">Attach an image or video (optional)</label>
+          <input class="form-control" type="file" id="media" name="media" accept="image/*,video/*">
+        </div>
+
+        <button class="btn btn-primary" type="submit">Create post</button>
+        <a class="btn btn-link" href="{{ url_for('blog') }}">Cancel</a>
+      </form>
+    </div>
+  </div>
+{% endblock %}

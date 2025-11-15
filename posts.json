@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "title": "Sweet Bunny Cakes",
+    "author": "Tiyo Cakes",
+    "date": "2025-11-15",
+    "excerpt": "Special Cakes",
+    "image": "uploads/images/486488639_1113719447435870_2332877979794502577_n_1763163662.jpg",
+    "media": "uploads/images/486488639_1113719447435870_2332877979794502577_n_1763163662.jpg",
+    "content": [
+      "Order now our very special cake"
+    ],
+    "comments": [
+      {
+        "author": "Tiyo Cakes",
+        "username": "alryan",
+        "text": "wowowowow cake",
+        "date": "2025-11-15 07:47"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Amazing Recipe",
+    "author": "John Baker",
+    "date": "2025-11-15",
+    "excerpt": "A great cake",
+    "image": null,
+    "media": null,
+    "content": [
+      "How to make the best cake ever"
+    ],
+    "comments": [
+      {
+        "author": "John Baker",
+        "username": "commenter",
+        "text": "This is an amazing recipe! I made it and it was delicious.",
+        "date": "2025-11-15 07:43"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Amazing Recipe",
+    "author": "John Baker",
+    "date": "2025-11-15",
+    "excerpt": "A great cake",
+    "image": null,
+    "media": null,
+    "content": [
+      "How to make the best cake ever"
+    ],
+    "comments": [
+      {
+        "author": "John Baker",
+        "username": "commenter",
+        "text": "This is an amazing recipe! I made it and it was delicious.",
+        "date": "2025-11-15 07:44"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Customize Birthday Cake",
+    "author": "Tiyo Cakes",
+    "date": "2025-11-15",
+    "excerpt": "Special Cakes",
+    "image": "uploads/images/486488639_1113719447435870_2332877979794502577_n_1763164028.jpg",
+    "media": "uploads/images/486488639_1113719447435870_2332877979794502577_n_1763164028.jpg",
+    "content": [
+      "Order now or where you can book our page"
+    ],
+    "comments": [
+      {
+        "author": "Tiyo Cakes",
+        "username": "alryan",
+        "text": "wowwwwowowowo",
+        "date": "2025-11-15 07:47"
+      }
+    ]
+  }
+]
